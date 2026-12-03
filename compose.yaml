@@ -11,6 +11,20 @@ services:
       - AWS_SECRET_ACCESS_KEY
     volumes:
       - model_artifacts:/app/artifacts
+      
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: airbnb-api:local
+    depends_on:
+      train:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - model_artifacts:/app/artifacts:ro
+
 
 volumes:
   model_artifacts:
