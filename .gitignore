@@ -1,0 +1,30 @@
+# Ключи доступа к S3 и локальные переменные окружения
+secretkeys.py
+.env
+.env.*
+!.env.example
+
+# Виртуальное окружение Python
+.venv/
+venv/
+
+# Кэш Python, Jupyter и pytest
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Служебные файлы macOS и редакторов
+.DS_Store
+__MACOSX/
+*.swp
+*~
+
+# Локальные копии исходных данных
+data/raw/
+
+# Обученная модель и локальные результаты MLflow
+model.pkl
+mlruns/
+mlartifacts/
+mlflow.db
