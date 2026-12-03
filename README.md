@@ -113,3 +113,40 @@ docker compose run --rm --no-deps train ls -lh /app/artifacts/model.pkl
 
 В контрольном запуске на 1 145 тестовых объявлениях получены MAE **98,61**
 и RMSE **283,69**. Проверка тома показала файл `model.pkl` размером **12 МБ**.
+
+## Запуск API и получение прогноза
+
+Из корня репозитория, в терминале с заданными переменными `S3_BUCKET`,
+`S3_KEY`, `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY`, выполните:
+
+```bash
+docker compose up --build
+```
+
+Сервис `train` обучает модель и сохраняет `model.pkl` в общий том.
+После завершения `train` с кодом `0` запускается `api`: при старте он
+загружает пайплайн из `/app/artifacts/model.pkl`. Когда в логах появится
+`Application startup complete`, откройте второй терминал и отправьте запрос:
+
+```bash
+curl -i -X POST http://127.0.0.1:8000/predict \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "latitude": 51.434110,
+    "longitude": -0.161020,
+    "accommodates": 2,
+    "bathrooms": 1.0,
+    "bedrooms": 1.0,
+    "beds": 1.0,
+    "minimum_nights": 1,
+    "neighbourhood_cleansed": "Wandsworth",
+    "property_type": "Entire serviced apartment",
+    "room_type": "Entire home/apt"
+  }'
+```
+
+В проверенном запуске API вернул `HTTP/1.1 200 OK` и прогноз цены за ночь:
+
+```json
+{"prediction": 130.9551896825396}
+```
